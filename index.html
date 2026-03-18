@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Discípulo e a Comunidade - Aula 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#04040a;
+  --bg-card:rgba(255,255,255,0.03);
+  --bg-glass:rgba(255,255,255,0.05);
+  --gold:#d4a853;
+  --gold-light:#f0d48a;
+  --blue-accent:#3b82f6;
+  --text:#ffffff;
+  --text-dim:#a1a1aa;
+  --success:#10b981;
+  --danger:#ef4444;
+  --border:rgba(255,255,255,0.08);
+  --glass-border:rgba(255,255,255,0.12);
+  --radius:16px;
+  --shadow:0 10px 40px -10px rgba(0,0,0,0.5);
+  background-clip: padding-box;
+}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100vh;width:100vw;line-height:1.6}
+
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:60px 10% 120px;opacity:0;pointer-events:none;overflow-y:auto;transition:opacity .6s cubic-bezier(0.16, 1, 0.3, 1),transform .6s cubic-bezier(0.16, 1, 0.3, 1);scrollbar-width:none}
+.slide::-webkit-scrollbar{display:none}
+.slide.from-right{transform:translateX(60px) scale(0.98)}
+.slide.from-left{transform:translateX(-60px) scale(0.98)}
+.slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:all}
+
+.title-slide{background:radial-gradient(circle at top right, #1a1030, transparent), radial-gradient(circle at bottom left, #0d1b2a, transparent), var(--bg);justify-content:center;align-items:center;text-align:center}
+.title-slide::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(212,168,83,.08) 0%,transparent 60%)}
+.title-logo{width:110px;height:110px;object-fit:contain;margin-bottom:16px;border-radius:50%;border:2px solid rgba(212,168,83,.4);padding:8px;background:rgba(255,255,255,.95);box-shadow:0 0 30px rgba(212,168,83,.25);animation:logoGlow 3s ease-in-out infinite alternate}
+@keyframes logoGlow{0%{box-shadow:0 0 16px rgba(212,168,83,.2)}100%{box-shadow:0 0 36px rgba(212,168,83,.45)}}
+.lesson-num{font-family:'Outfit',sans-serif;font-size:10rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:0.8;margin-bottom:20px;letter-spacing:-4px}
+.title-main{font-family:'Outfit',sans-serif;font-size:3.8rem;font-weight:800;margin:0 0 30px;line-height:1.1;letter-spacing:-1px}
+.title-verse{max-width:700px;font-size:1.1rem;color:var(--text);line-height:1.7;padding:30px;background:var(--bg-card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.title-ref{color:var(--gold);font-weight:700;display:block;margin-top:12px;font-size:0.9rem;text-transform:uppercase;letter-spacing:1px}
+.title-ministry{font-size:.75rem;color:var(--text-dim);margin-top:40px;letter-spacing:3px;text-transform:uppercase;font-weight:600;opacity:0.6}
+.watermark-logo{position:fixed;top:16px;right:20px;width:44px;height:44px;object-fit:contain;border-radius:50%;border:1px solid rgba(212,168,83,.15);padding:4px;background:rgba(255,255,255,.9);opacity:.3;z-index:90;pointer-events:none}
+.slide-img{width:100%;max-width:920px;max-height:220px;object-fit:cover;border-radius:14px;margin:14px 0;border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 32px rgba(0,0,0,.4)}
+
+.content-slide{background:linear-gradient(160deg,#0a0a1a,#0f1520)}
+.sh{display:flex;align-items:center;gap:20px;margin-bottom:30px;width:100%}
+.si{width:56px;height:56px;background:var(--bg-glass);border:1px solid var(--glass-border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;backdrop-filter:blur(10px)}
+.st{font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:700;color:var(--text);letter-spacing:-0.5px}
+.ss{font-size:.95rem;color:var(--gold);font-weight:600;margin-top:2px;text-transform:uppercase;letter-spacing:1px}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,var(--border),transparent);margin:0 0 30px}
+
+.pl{list-style:none;width:100%;max-width:920px;display:flex;flex-direction:column;gap:12px}
+.pl li{padding:20px 24px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);font-size:1.05rem;line-height:1.6;color:var(--text-dim);transition:all 0.4s cubic-bezier(0.16, 1, 0.3, 1);position:relative;overflow:hidden}
+.pl li::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);opacity:0;transition:opacity 0.3s}
+.pl li:hover{background:var(--bg-glass);color:var(--text);transform:translateX(8px);border-color:var(--glass-border)}
+.pl li:hover::before{opacity:1}
+.pl li strong{color:var(--text);font-weight:600}
+
+.hbox{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 32px;margin:24px 0;width:100%;max-width:920px;font-size:1.05rem;line-height:1.75;position:relative;backdrop-filter:blur(10px)}
+.hbox::before{content:'✦';position:absolute;top:-12px;left:24px;background:var(--blue-accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;box-shadow:0 0 20px rgba(59,130,246,0.4)}
+
+.vc{background:rgba(212,168,83,.04);border:1px solid rgba(212,168,83,.12);border-radius:var(--radius);padding:24px 30px;margin:20px 0;font-style:italic;color:var(--text);line-height:1.7;width:100%;max-width:920px;font-size:1.05rem}
+.vc .ref{font-style:normal;font-weight:700;color:var(--gold);display:block;margin-top:10px;font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+
+.qb{background:var(--bg-card);border-radius:var(--radius);padding:30px 30px 30px 60px;margin:24px 0;width:100%;max-width:920px;position:relative;border:1px solid var(--border);backdrop-filter:blur(10px)}
+.qb::before{content:'"';font-family:'Outfit',sans-serif;font-size:5rem;color:var(--gold);opacity:.3;position:absolute;top:0px;left:20px;line-height:1}
+.qb p{font-size:1.15rem;line-height:1.7;font-style:italic;color:var(--text)}
+
+.story-box{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:22px 26px;margin:14px 0;width:100%;max-width:920px;font-size:.95rem;line-height:1.75;color:var(--text-dim)}
+.story-box .story-title{color:var(--gold);font-weight:600;margin-bottom:8px;font-size:1rem}
+
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;width:100%;max-width:920px;margin:12px 0}
+.gloss-item{font-size:.9rem;line-height:1.5;color:var(--text-dim)}
+.gloss-item strong{color:var(--gold-light)}
+
+/* Nav */
+.nav-bar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:min(94%, 600px);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(10,10,15,0.7);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:24px;z-index:100;box-shadow:0 10px 50px rgba(0,0,0,0.6);gap:12px}
+.nb{background:rgba(255,255,255,.1);border:1px solid var(--glass-border);color:var(--text);padding:12px 24px;border-radius:14px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all 0.3s cubic-bezier(0.16, 1, 0.3, 1);font-family:'Outfit',sans-serif}
+.nb:hover:not(:disabled){background:var(--gold);color:var(--bg);transform:translateY(-2px);box-shadow:0 4px 20px rgba(212,168,83,0.3)}
+.nb:disabled{opacity:.2;cursor:not-allowed}
+.pbar{flex:1;height:4px;background:rgba(255,255,255,.08);border-radius:4px;margin:0 16px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:4px;transition:width .6s cubic-bezier(0.16, 1, 0.3, 1)}
+.scnt{color:var(--text-dim);font-size:.8rem;font-weight:700;letter-spacing:1px}
+
+/* Quiz */
+.qq{width:100%;max-width:920px;margin-bottom:24px;background:var(--bg-card);padding:24px;border-radius:var(--radius);border:1px solid var(--border)}
+.qq p{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text)}
+.qopts{display:flex;flex-direction:column;gap:10px}
+.qo{padding:16px 20px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all 0.3s cubic-bezier(0.16, 1, 0.3, 1);font-size:1rem;color:var(--text-dim);text-align:left;font-family:'Outfit',sans-serif;font-weight:500}
+.qo:hover{background:var(--bg-glass);border-color:var(--glass-border);color:var(--text);transform:translateX(4px)}
+.qo.correct{background:rgba(16,185,129,0.1)!important;border-color:var(--success)!important;color:var(--success)!important;font-weight:700}
+.qo.wrong{background:rgba(239,68,68,0.1)!important;border-color:var(--danger)!important;color:var(--danger)!important;font-weight:700}
+.qres{margin-top:24px;padding:24px;border-radius:var(--radius);font-size:1.2rem;font-weight:700;display:none;width:100%;max-width:920px;text-align:center;backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.qres.show{display:block;animation:slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1)}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.qres.good{background:rgba(16,185,129,0.1);border:1px solid var(--success);color:var(--success)}
+.qres.ok{background:rgba(212,168,83,0.1);border:1px solid var(--gold);color:var(--gold)}
+.qres.bad{background:rgba(239,68,68,0.1);border:1px solid var(--danger);color:var(--danger)}
+
+@media(max-width:768px){
+  .slide{padding:40px 5% 140px}
+  .lesson-num{font-size:6rem;letter-spacing:-2px}
+  .title-main{font-size:2.2rem}
+  .st{font-size:1.6rem}
+  .nav-bar{bottom:15px;width:96%;padding:8px 10px;gap:8px}
+  .nb{padding:10px 14px;font-size:.8rem;flex-shrink:0}
+  .pbar{margin:0 8px}
+  .scnt{font-size:0.75rem;min-width:45px}
+  .pl li{font-size:0.95rem;padding:16px}
+  .gloss{grid-template-columns:1fr}
+}
+/* Home Page */
+#home{display:flex;flex-direction:column;align-items:center;padding:60px 5%;min-height:100vh;overflow-y:auto;background:radial-gradient(circle at top, #1a1a2e, #04040a)}
+#home.hidden{display:none}
+.home-header{text-align:center;margin-bottom:60px}
+.home-title{font-size:3rem;font-weight:900;color:var(--text);margin-bottom:10px}
+.home-subtitle{color:var(--gold);text-transform:uppercase;letter-spacing:4px;font-weight:700;font-size:.8rem}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:24px;width:100%;max-width:1200px}
+.lesson-card{background:var(--bg-card);border:1px solid var(--border);border-radius:24px;padding:32px;cursor:pointer;transition:all 0.4s cubic-bezier(0.16, 1, 0.3, 1);position:relative;overflow:hidden;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:12px}
+.lesson-card:hover:not(.locked){transform:translateY(-8px);border-color:var(--gold);background:var(--bg-glass);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+.lesson-card.locked{cursor:not-allowed;opacity:0.6}
+.lesson-card.locked .card-content{filter:blur(6px);pointer-events:none}
+.card-num{font-size:3rem;font-weight:900;color:var(--gold);opacity:0.2;position:absolute;top:10px;right:-10px;line-height:1}
+.card-title{font-size:1.4rem;font-weight:800;color:var(--text);margin-top:10px}
+.card-desc{font-size:.9rem;color:var(--text-dim)}
+.lock-icon{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:2.5rem;color:var(--gold);z-index:2;background:rgba(0,0,0,0.2)}
+.lesson-card.locked .lock-icon{display:flex}
+.btn-home{position:fixed;top:24px;left:24px;z-index:110;padding:12px 20px;background:var(--bg-glass);border:1px solid var(--glass-border);color:var(--text);border-radius:12px;cursor:pointer;backdrop-filter:blur(10px);display:none;gap:10px;font-weight:700}
+.btn-home:hover{background:var(--gold);color:var(--bg)}
+#presentation{display:none}
+#presentation.active{display:block}
+
+/* Verse Popup */
+.verse-ref{color:var(--gold);cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;transition:color .2s}
+.verse-ref:hover{color:var(--gold-light)}
+.verse-modal{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);justify-content:center;align-items:center;padding:20px}
+.verse-modal.open{display:flex}
+.verse-modal-box{background:rgba(10,10,15,0.85);backdrop-filter:blur(30px);border:1px solid var(--glass-border);border-radius:24px;padding:40px;max-width:600px;width:100%;position:relative;box-shadow:0 30px 100px rgba(0,0,0,0.8);animation:modalIn 0.5s cubic-bezier(0.16, 1, 0.3, 1)}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.verse-modal-title{font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800;color:var(--gold);margin-bottom:16px;letter-spacing:-0.5px}
+.verse-modal-text{font-size:1.2rem;line-height:1.7;color:var(--text);font-style:italic}
+.verse-modal-version{font-size:.8rem;color:var(--gold);margin-top:20px;text-align:right;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.verse-modal-close{position:absolute;top:20px;right:24px;background:none;border:none;color:var(--text-dim);font-size:1.8rem;cursor:pointer;transition:all .3s}
+.verse-modal-close:hover{color:var(--text);transform:rotate(90deg)}
+</style>
+</head>
+<body>
+
+<div id="home">
+  <div class="home-header">
+    <img src="logo.png" style="width:120px;margin-bottom:20px" alt="">
+    <div class="home-subtitle">Geração JC — Discipulado</div>
+    <h1 class="home-title">Lições da Revista</h1>
+  </div>
+  <div class="lesson-grid" id="lessonGrid">
+    <!-- Lesson 1 -->
+    <div class="lesson-card" onclick="openLesson(1)">
+      <div class="card-num">01</div>
+      <div class="card-content">
+        <div class="card-title">O Discípulo e a Comunidade</div>
+        <div class="card-desc">Como o cristão deve se portar perante a sociedade e sua igreja local.</div>
+      </div>
+    </div>
+    <!-- Lessons 2-13 (Locked) -->
+    <div class="lesson-card locked">
+      <div class="card-num">02</div>
+      <div class="lock-icon">🔒</div>
+      <div class="card-content">
+        <div class="card-title">O Batismo nas Águas</div>
+        <div class="card-desc">A importância do sacramento do batismo e sua representação espiritual.</div>
+      </div>
+    </div>
+    <div class="lesson-card locked">
+      <div class="card-num">03</div>
+      <div class="lock-icon">🔒</div>
+      <div class="card-content">
+        <div class="card-title">A Oração e o Jejum</div>
+        <div class="card-desc">As armas espirituais do crente para uma vida de vitória.</div>
+      </div>
+    </div>
+    <!-- Repeat for others -->
+    <script>
+      for(let i=4; i<=13; i++){
+        document.write(`
+          <div class="lesson-card locked">
+            <div class="card-num">${i<10?'0'+i:i}</div>
+            <div class="lock-icon">🔒</div>
+            <div class="card-content">
+              <div class="card-title">Lição Indisponível</div>
+              <div class="card-desc">Próximo tema a ser liberado pelo seu professor.</div>
+            </div>
+          </div>
+        `);
+      }
+    </script>
+  </div>
+</div>
+
+<button class="btn-home" id="btnHome" onclick="exitLesson()">🏠 Voltar ao Início</button>
+
+<div id="presentation">
+  <!-- WATERMARK LOGO (all slides) -->
+  <img src="logo.png" class="watermark-logo" alt="">
+
+  <!-- SLIDE 0: TÍTULO -->
+  <div class="slide title-slide active" data-slide="0">
+
+  <img src="logo.png" class="title-logo" alt="Assembléia de Deus Ministério Sul">
+  <div class="lesson-num">1</div>
+  <h1 class="title-main">O Discípulo e<br>a Comunidade</h1>
+  <img src="bible_hands.png" class="slide-img" style="max-height:220px;max-width:220px;border-radius:50%;margin-bottom:30px;border:2px solid var(--gold)" alt="Bíblia">
+  <div class="title-verse">
+    "Assim que, se alguém está em Cristo, nova criatura é; as coisas velhas já passaram; eis que tudo se fez novo."
+    <span class="title-ref">2 Coríntios 5.17</span>
+  </div>
+  <div class="title-ministry">Assembléia de Deus — Ministério Sul</div>
+</div>
+
+<!-- SLIDE 1: OBJETIVOS -->
+<div class="slide content-slide from-right" data-slide="1">
+  <div class="sh"><div class="si">🎯</div><div><div class="st">Objetivos da Aula</div><div class="ss">O que vamos aprender hoje</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li><strong>Reconhecer</strong> a necessidade de viver uma vida piedosa diante de Deus e da sociedade.</li>
+    <li><strong>Desenvolver</strong> novas amizades, principalmente entre os crentes.</li>
+    <li><strong>Exercer</strong> influência positiva sobre a sua comunidade através do poder transformador do evangelho de Cristo.</li>
+  </ul>
+  <div class="hbox">
+    <strong>Ponto de Contato:</strong> De que modo o crente deve portar-se diante da sociedade? Deve isolar-se das pessoas a fim de manter-se afastado das más influências do mundo, ou aproximar-se com a intenção de transformar positivamente o mundo com o poder do evangelho de Cristo?
+  </div>
+</div>
+
+<!-- SLIDE 2: SAL DA TERRA -->
+<div class="slide content-slide from-right" data-slide="2">
+  <div class="sh"><div class="si">🧂</div><div><div class="st">Somos o Sal da Terra</div><div class="ss">Nossa missão transformadora na comunidade</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>A Bíblia diz que nós somos o <strong>"sal da terra"</strong>.</li>
+    <li>Com a qualidade do sal devemos <strong>dar sabor, purificar e conservar</strong> este mundo que, sem Deus, caminha a passos largos para a destruição.</li>
+    <li>Sabemos que o sal só exerce a função de salgar quando está <strong>em contato</strong> com aquilo que deve salgar.</li>
+    <li>Portanto, <strong>não é necessário ao crente enclausurar-se</strong>, distanciando-se de sua comunidade e do convívio social.</li>
+    <li>Antes deve <strong>relacionar-se com a sociedade normalmente</strong>, dando sempre bom testemunho de Cristo para a glória de Deus.</li>
+  </ul>
+  <img src="salt_earth.png" class="slide-img" style="border-radius:20px" alt="Sal da Terra">
+  <div class="vc">
+    "Seja um exemplo para os fiéis, na palavra, na conduta, no amor, na fé, na pureza."
+    <span class="ref"><span class="verse-ref" data-v="1tm412">1 Timóteo 4.12b</span> (NAA)</span>
+  </div>
+</div>
+
+<!-- SLIDE 3: SÍNTESE -->
+<div class="slide content-slide from-right" data-slide="3">
+  <div class="sh"><div class="si">📋</div><div><div class="st">Síntese Textual</div><div class="ss">Como servir e influenciar a comunidade</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>Há muitas maneiras de o crente servir e influenciar suas comunidades.</li>
+    <li>Como servos de Deus, devemos ser <strong>bons cidadãos, vizinhos e amigos</strong>. A comunidade onde vivemos deve sentir o efeito salutar de nossa presença.</li>
+    <li>Se esperamos influenciá-la em nome de Jesus, devemos <strong>tomar parte nas atividades comunitárias</strong>.</li>
+    <li>Mas antes, precisamos saber quais dessas atividades são <strong>boas e dignas</strong>, e quais irão prejudicar o nosso testemunho cristão.</li>
+    <li>Sempre questione: <strong>Esta atividade está de acordo com os princípios bíblicos?</strong> Posso exercer esta atividade e continuar agradando ao Senhor Jesus?</li>
+  </ul>
+  <ul class="pl">
+    <li>Há muitas formas de o crente vincular-se a algum tipo de atividade social <strong>refletindo a luz de Cristo</strong>. Em todos os nossos relacionamentos devemos dar bom exemplo de cristãos.</li>
+  </ul>
+</div>
+
+<!-- SLIDE 4: 1 PEDRO -->
+<div class="slide content-slide from-right" data-slide="4">
+  <div class="sh"><div class="si">📜</div><div><div class="st">Princípios de <span class="verse-ref" data-v="1pe31012">1 Pedro 3.10-12</span></div><div class="ss">Regras para o cristão na comunidade</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li><strong>1.</strong> O crente não deve pagar mal por mal, ou injúria por injúria; ao contrário, <strong>deve sempre bendizer</strong>.</li>
+    <li><strong>2.</strong> O crente que quiser ver dias felizes, deverá guardar sua <strong>língua do mal</strong> e os seus lábios da <strong>falsidade</strong>.</li>
+    <li><strong>3.</strong> O crente deve <strong>afastar-se do mal</strong> e fazer o bem.</li>
+    <li><strong>4.</strong> O crente deve buscar a <strong>paz</strong> e segui-la.</li>
+  </ul>
+  <div class="hbox">
+    Esses princípios mostram que o cristão deve ser diferente no modo como lida com conflitos, com a fala e com a busca pela paz — sempre guiado pelo amor de Cristo.
+  </div>
+</div>
+
+<!-- SLIDE 5: INTRODUÇÃO / COMENTÁRIO -->
+<div class="slide content-slide from-right" data-slide="5">
+  <div class="sh"><div class="si">📖</div><div><div class="st">Introdução</div><div class="ss">A vida do crente se projeta na comunidade</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>A vida do crente também se projeta na <strong>comunidade</strong>. É da própria natureza humana a necessidade de companheirismo, para a <strong>construção conjunta</strong> da sociedade em que vive.</li>
+    <li>Jesus disse em sua oração sacerdotal: <strong>"Não peço que os tire do mundo, mas que os livres do mal"</strong> (<span class="verse-ref" data-v="jo1715">João 17.15</span>).</li>
+    <li>A conversão, portanto, <strong>não significa afastar-se fisicamente do mundo</strong>, mas exercer influência, para transformá-lo pela presença ativa dos salvos em toda parte.</li>
+  </ul>
+  <div class="qb"><p>A conversão, portanto, não significa afastar-se fisicamente do mundo, mas exercer influência, para transformá-lo pela presença ativa dos salvos em toda parte.</p></div>
+</div>
+
+<!-- SLIDE 6: NOVA FÉ -->
+<div class="slide content-slide from-right" data-slide="6">
+  <div class="sh"><div class="si">✝️</div><div><div class="st">I. Uma Nova Vida Espiritual</div><div class="ss">1. Uma nova fé</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>É possível que você tenha tido antes uma vida religiosa, ou talvez nunca se preocupou com tais coisas. <strong>Não importa</strong>. A verdade é que onde quer que você esteve, a comunidade sofreu os reflexos do seu comportamento.</li>
+    <li>Mas agora <strong>tudo mudou</strong>. Você experimentou a fé viva e verdadeira, plantada no seu coração pela Palavra de Deus que o levou à salvação.</li>
+    <li>Seria uma atitude de <strong>egoísmo</strong>, a partir de agora, se você resolvesse viver recluso, sem que os outros pudessem ficar sabendo acerca da transformação que Deus operou em sua vida.</li>
+    <li>Este não é o propósito divino. Deus deseja <strong>"que todos venham a arrepender-se"</strong> (<span class="verse-ref" data-v="2pe39">2 Pedro 3.9</span>).</li>
+  </ul>
+  <img src="new_life.png" class="slide-img" style="border-radius:20px" alt="Nova Vida">
+</div>
+
+<!-- SLIDE 7: PAULO -->
+<div class="slide content-slide from-right" data-slide="7">
+  <div class="sh"><div class="si">⚡</div><div><div class="st">O Exemplo de Paulo</div><div class="ss">Uma vida transformada pelo evangelho</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>O apóstolo Paulo passou por experiência semelhante. Ele relatou em Gálatas 1.14:</li>
+  </ul>
+  <div class="vc">
+    "E, na minha nação, excedia em judaísmo a muitos da minha idade, sendo extremamente zeloso das tradições de meus pais."
+    <span class="ref"><span class="verse-ref" data-v="gl114">Gálatas 1.14</span></span>
+  </div>
+  <ul class="pl">
+    <li>Paulo se considerava zeloso das tradições, <strong>excedendo na prática</strong> a muitos de sua idade.</li>
+    <li>Mas quando sua vida foi transformada, ele prontamente <strong>mudou de rumo</strong>, tornando-se um ativo pregador do evangelho.</li>
+    <li>Se você fizer um levantamento nas cartas de Paulo, vai descobrir quantas comunidades, nas regiões da Ásia e Europa, foram <strong>beneficiadas pela nova vida do apóstolo</strong>.</li>
+    <li>Ainda hoje, e enquanto Jesus não voltar, seus ensinos repercutem em todo o mundo porque ele <strong>resolveu ser uma bênção para os outros</strong>.</li>
+  </ul>
+</div>
+
+<!-- SLIDE 8: BOAS OBRAS -->
+<div class="slide content-slide from-right" data-slide="8">
+  <div class="sh"><div class="si">🌟</div><div><div class="st">Fé e Boas Obras</div><div class="ss">A salvação é dom de Deus</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>Vivenciar a sua nova fé através das <strong>boas obras</strong> é outra atitude que, de agora em diante, deve marcar a sua vida.</li>
+    <li>Entenda bem esta verdade bíblica: <strong>você não pratica boas obras para ser salvo</strong>. Este caminho jamais leva o homem a Deus.</li>
+    <li>A salvação <strong>"é dom de Deus. Não vem das obras, para que ninguém se glorie"</strong> (<span class="verse-ref" data-v="ef289">Efésios 2.8,9</span>).</li>
+    <li>Mas se você já é salvo pela obra redentora de Cristo no Calvário, isso deve <strong>resultar em boas obras</strong>.</li>
+  </ul>
+  <div class="vc">
+    "Porque, assim como o corpo sem o espírito está morto, assim também a fé sem obras é morta."
+    <span class="ref"><span class="verse-ref" data-v="tg226">Tiago 2.26</span></span>
+  </div>
+  <div class="hbox">
+    Esta é outra maneira de você ajudar a sua comunidade, mostrando que a sua nova fé está <strong>aliada à prática</strong>.
+  </div>
+</div>
+
+<!-- SLIDE 9: NOVA ESPERANÇA -->
+<div class="slide content-slide from-right" data-slide="9">
+  <div class="sh"><div class="si">🕊️</div><div><div class="st">2. Uma Nova Esperança</div><div class="ss">A âncora da nossa salvação</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>A fé resulta também em <strong>esperança</strong>, a âncora da nossa salvação.</li>
+    <li>A esperança do cristão nunca morre, pois <strong>"o choro pode durar uma noite, mas a alegria vem pela manhã"</strong> (<span class="verse-ref" data-v="sl305">Salmos 30.5</span>).</li>
+    <li>Esta esperança traz certeza não só para a eternidade, mas também para a <strong>vida terrena</strong>.</li>
+    <li>O salvo é, portanto, um <strong>idealista</strong> que, por força de sua fé, enxerga acima das circunstâncias, para sempre viver em triunfo.</li>
+    <li>E como tal, espalha o <strong>otimismo</strong> onde quer que chegue, contagiando os demais em busca da superação dos obstáculos aparentemente intransponíveis.</li>
+    <li>Quando se extingue a vida física, a nova esperança coloca-o no Céu, diante do <strong>trono de Deus</strong>, onde receberá os galardões pelos trabalhos aqui prestados.</li>
+  </ul>
+  <div class="vc">Leia <span class="verse-ref" data-v="2co510">2 Coríntios 5.10</span><span class="ref">Para meditação</span></div>
+</div>
+
+<!-- SLIDE 10: VISTOS PELA COMUNIDADE -->
+<div class="slide content-slide from-right" data-slide="10">
+  <div class="sh"><div class="si">👁️</div><div><div class="st">Como Somos Vistos pela Comunidade?</div><div class="ss">Reflexão sobre nosso testemunho</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>Vale a pena parar um pouco para refletirmos. Como o nosso comportamento está sendo <strong>refletido</strong> sobre a comunidade?</li>
+    <li>Como as pessoas que nos cercam estão julgando a nossa <strong>maneira de pensar e agir</strong>?</li>
+    <li>O que elas pensam acerca do uso que fazemos do <strong>dinheiro</strong>?</li>
+    <li>Como elas encaram o nosso <strong>relacionamento com o sexo oposto</strong>?</li>
+    <li>Será que nos julgam <strong>cumpridores das normas</strong> que regulam as relações sociais?</li>
+  </ul>
+  <div class="hbox">
+    Você agora é um novo crente e está iniciando uma <strong>nova vida</strong>. É provável que em alguns pontos o seu passado não tenha sido promissor. Só que hoje você está vivendo na dimensão do <strong>Espírito Santo</strong>, e isto significa produzir <strong>frutos sadios</strong> que testemunhem diante dos homens a boa qualidade espiritual da árvore.
+  </div>
+</div>
+
+<!-- SLIDE 11: VIDA MORAL -->
+<div class="slide content-slide from-right" data-slide="11">
+  <div class="sh"><div class="si">⚖️</div><div><div class="st">II. Uma Nova Vida Moral</div><div class="ss">O conceito bíblico de moral é absoluto</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>O conceito bíblico de moral é <strong>absoluto</strong>. Esta é uma área que <strong>não pode ser relativizada</strong>, como querem alguns.</li>
+    <li>Normalmente, quando este assunto é abordado, a primeira coisa que vem à tona é que se trata apenas de sexo. Mas segundo os padrões bíblicos, isto implica também:</li>
+    <li>→ <strong>Finanças</strong> · Palavra empenhada · Sinceridade com superiores</li>
+    <li>→ <strong>Retidão</strong> no cumprimento das normas · Não comprometimento com valores mundanos · <strong>Ética cristã</strong> à toda prova</li>
+    <li>É preciso que todas estas áreas sejam consideradas no nosso <strong>comportamento perante a comunidade</strong>.</li>
+  </ul>
+  <div class="vc">
+    "Se a vossa justiça não exceder a dos escribas e fariseus, de modo nenhum entrareis no Reino dos céus."
+    <span class="ref"><span class="verse-ref" data-v="mt520">Mateus 5.20</span> · Leia <span class="verse-ref" data-v="1co111">1 Coríntios 11.1</span></span>
+  </div>
+  <div class="qb"><p>É bom ficar claro que o conceito bíblico de moral é absoluto. Esta é uma área que não pode ser relativizada. Eles condenam com dureza determinado pecado, mas em relação a outros preferem o caminho da omissão.</p></div>
+  <img src="moral_justice.png" class="slide-img" style="border-radius:20px" alt="Justiça e Moral">
+</div>
+
+<!-- SLIDE 12: VIDA SOCIAL -->
+<div class="slide content-slide from-right" data-slide="12">
+  <div class="sh"><div class="si">🤝</div><div><div class="st">III. Uma Nova Vida Social</div><div class="ss">1. Novas relações sociais</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>Este ponto tem maior implicação com a área do <strong>relacionamento</strong>.</li>
+    <li>Antes de converter-se, é provável que você, sob a alegação de convívio social, tenha frequentado <strong>lugares impróprios</strong> sem se dar conta do mal que isto representava.</li>
+    <li>Mas seus olhos espirituais agora estão abertos para <strong>discernir</strong> quais são as boas amizades, que tipo de lugar pode ser frequentado sem colocar sua vida espiritual em risco.</li>
+    <li>E como <strong>afastar-se</strong> daquelas situações que vão levá-lo, sem dúvida, ao fracasso.</li>
+    <li>Nada melhor para este caso do que os <span class="verse-ref" data-v="sl1">conselhos do Salmo 1</span>. Abra a sua Bíblia e leia-o agora mesmo.</li>
+  </ul>
+</div>
+
+<!-- SLIDE 13: HISTÓRIA JOVEM CRISTÃO -->
+<div class="slide content-slide from-right" data-slide="13">
+  <div class="sh"><div class="si">📕</div><div><div class="st">Uma História para Refletir</div><div class="ss">Da revista "Jovem Cristão" (Geração JC)</div></div></div>
+  <div class="divider"></div>
+  <div class="story-box">
+    <div class="story-title">A festinha da faculdade</div>
+    <p>"Sua turma de faculdade está armando uma tremenda festinha para comemorar o aniversário da pessoa mais simpática da sala. Vai ter muita comida, música, bebida, namoros de ocasião e sabe lá Deus o que mais. Ninguém vai faltar e se você não for, terá de passar a semana inteira explicando o motivo.</p>
+    <p style="margin-top:10px"><strong>Há duas opções:</strong> ir e se comportar como um peixinho fora d'água, beber só refrigerante, ficar a léguas da pista de dança... Porém, é bom que se saiba: <strong>esta solução é inviável</strong>, pois não condiz com o padrão de vida estabelecido pela Bíblia que nos aconselha a evitar a aparência do mal.</p>
+    <p style="margin-top:10px">A outra saída é <strong>recusar o convite</strong>, pois a tentação será grande, e é melhor ter problemas com os colegas de classe do que com aquele que o criou e será eternamente seu mais verdadeiro amigo."</p>
+  </div>
+  <div class="hbox">
+    <strong>A pergunta é:</strong> Você recusaria o convite e perderia a amizade dos amigos, ou aceitaria o convite e perderia a amizade de Deus?
+  </div>
+</div>
+
+<!-- SLIDE 14: OUTRO LADO SOCIAL -->
+<div class="slide content-slide from-right" data-slide="14">
+  <div class="sh"><div class="si">❤️</div><div><div class="st">O Outro Lado da Vida Social</div><div class="ss">2. Ajudar os mais carentes</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>Há o outro lado da vida social que <strong>não pode ser deixado de lado</strong>. É aquele ensinado por Tiago que nos impõe o dever de ajudar socialmente os mais carentes da comunidade.</li>
+    <li><strong>Repartir</strong> um pouco do nosso pão com os pobres é tarefa que devemos desempenhar com amor, como resultado da salvação.</li>
+    <li>Procure informar-se em sua igreja, pois normalmente ela dispõe de algum tipo de <strong>programa de ajuda</strong> aos menos favorecidos, no qual você pode envolver-se.</li>
+    <li>Se você é empresário, lembre-se de ser <strong>justo nas relações trabalhistas</strong> com os seus funcionários, não defraudando os salários daqueles que trazem progresso à sua empresa.</li>
+    <li>Se você é empregado, busque <strong>dedicar-se como se estivesse fazendo para o Senhor</strong>, que certamente vai recompensá-lo.</li>
+  </ul>
+  <img src="helping_poor.png" class="slide-img" style="border-radius:20px" alt="Ajudando os necessitados">
+  <div class="vc">Leia <span class="verse-ref" data-v="tg546">Tiago 5.4-6</span> · <span class="verse-ref" data-v="1tm612">1 Timóteo 6.1,2</span><span class="ref">Para meditação</span></div>
+</div>
+
+<!-- SLIDE 15: DISCIPULADO PRÁTICO -->
+<div class="slide content-slide from-right" data-slide="15">
+  <div class="sh"><div class="si">📝</div><div><div class="st">Discipulado Prático</div><div class="ss">Aplicando na sua vida</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li><strong>1.</strong> Faça uma lista das coisas que você vinha praticando e que descobriu, com esta lição, não serem compatíveis com o comportamento cristão. Depois disso, ponha-se diante de Deus em <strong>oração</strong>, peça-lhe perdão em nome de Jesus. Ele vai mudar estas áreas da sua vida.</li>
+    <li><strong>2.</strong> Procure desenvolver <strong>novas amizades</strong>, principalmente entre os crentes, e evite acompanhar os amigos de outrora, que acabarão levando-o para o caminho do mal se você não estiver bem firmado em Cristo. Há locais que não devem ser frequentados, sob pena de você fracassar na fé.</li>
+    <li><strong>3.</strong> Não queira viver uma vida reclusa, pois o homem, por natureza, busca o <strong>companheirismo</strong>. Seja uma carta aberta e lida diante dos homens, sem que isto signifique envolvimento com seus pecados, para que eles possam vir ao <strong>conhecimento de Cristo</strong>.</li>
+  </ul>
+</div>
+
+<!-- SLIDE 16: COMUNHÃO -->
+<div class="slide content-slide from-right" data-slide="16">
+  <div class="sh"><div class="si">💛</div><div><div class="st">Cultivando Comunhão</div><div class="ss">Conselhos do Pastor Antonio Gilberto</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li>Dedique a seus irmãos na fé, amor, compreensão, consideração, <strong>hospitalidade, apoio, apreço</strong>. Isso inclui seu pastor, o Ministério de sua igreja e os obreiros de reconhecida idoneidade.</li>
+    <li>Acolha com satisfação as <strong>normas e diretrizes</strong> da igreja através de seu pastor.</li>
+    <li><strong>Evite a todo custo</strong> a maledicência, o mexerico e a contenda — três pragas que têm assolado a Igreja através dos tempos.</li>
+    <li>Nunca seja <strong>pedra de tropeço</strong> para ninguém. Nunca perturbe nem prejudique a obra de Deus.</li>
+    <li>Quando tiver de discordar, faça-o de <strong>forma cristã e com urbanidade</strong>.</li>
+  </ul>
+  <ul class="pl">
+    <li>Não apenas cultive <strong>amizade</strong> com os irmãos na fé. Vá além, promovendo e cultivando <strong>comunhão</strong>.</li>
+    <li>Comunhão é mais que simples amizade. Para irmãos em Cristo, há necessidade de perene <strong>comunhão gerada por amor</strong>.</li>
+    <li>O crente deve ser um <strong>cidadão exemplar</strong>, cumprindo seus deveres humanitários e sociais com a família, semelhantes e o Estado.</li>
+  </ul>
+  <img src="community_fellowship.png" class="slide-img" style="border-radius:20px" alt="Comunhão e Fellowship">
+  <div class="vc"><span class="verse-ref" data-v="rm1213">Romanos 12.13</span> · <span class="verse-ref" data-v="hb1316">Hebreus 13.16</span> · <span class="verse-ref" data-v="ef522">Efésios 5.22 a 6.9</span> · <span class="verse-ref" data-v="cl318">Colossenses 3.18 a 4.1</span> · <span class="verse-ref" data-v="rm131">Romanos 13.1-10</span> · <span class="verse-ref" data-v="1pe213">1 Pedro 2.13-17</span><span class="ref">Textos para leitura e estudo</span></div>
+</div>
+
+<!-- SLIDE 17: GLOSSÁRIO -->
+<div class="slide content-slide from-right" data-slide="17">
+  <div class="sh"><div class="si">📚</div><div><div class="st">Glossário</div><div class="ss">Palavras importantes desta lição</div></div></div>
+  <div class="divider"></div>
+  <div class="gloss">
+    <div class="gloss-item"><strong>Compatível:</strong> Conciliável, harmonizável.</div>
+    <div class="gloss-item"><strong>Criterioso:</strong> Que revela, ou em que há critério.</div>
+    <div class="gloss-item"><strong>Defraudar:</strong> Lesar dolosamente; prejudicar.</div>
+    <div class="gloss-item"><strong>Discernir:</strong> Estabelecer diferença; separar, distinguir.</div>
+    <div class="gloss-item"><strong>Exceder:</strong> Ir além do que é natural, justo, conveniente.</div>
+    <div class="gloss-item"><strong>Extinguir:</strong> Aniquilar, destruir.</div>
+    <div class="gloss-item"><strong>Inquiridor:</strong> Aquele que procurar informações; indaga, investiga.</div>
+    <div class="gloss-item"><strong>Intransponível:</strong> Que não se pode transpor, ultrapassar.</div>
+    <div class="gloss-item"><strong>Promissor:</strong> Cheio de promessa; feliz, próspero.</div>
+    <div class="gloss-item"><strong>Recluso:</strong> Encerrado, preso, encarcerado.</div>
+    <div class="gloss-item"><strong>Repercutir:</strong> Fazer sentir indiretamente sua ação ou influência.</div>
+    <div class="gloss-item"><strong>Salientar:</strong> Tornar bem visível ou distinto.</div>
+    <div class="gloss-item"><strong>Tanger:</strong> Dizer respeito; referir-se.</div>
+  </div>
+</div>
+
+<!-- SLIDE 18: REVISÃO -->
+<div class="slide content-slide from-right" data-slide="18">
+  <div class="sh"><div class="si">📋</div><div><div class="st">Revisão da Aula</div><div class="ss">Resumo dos pontos principais</div></div></div>
+  <div class="divider"></div>
+  <ul class="pl">
+    <li><strong>Oração sacerdotal de Jesus:</strong> "Não peço que os tire do mundo, mas que os livres do mal" (<span class="verse-ref" data-v="jo1715">João 17.15</span>) — não devemos nos isolar, mas transformar o mundo.</li>
+    <li><strong>Paulo:</strong> Teve a experiência da conversão. De zeloso das tradições, tornou-se pregador do evangelho após ser transformado por Jesus.</li>
+    <li><strong>Salvação:</strong> É dom de Deus, não vem das obras (<span class="verse-ref" data-v="ef289">Efésios 2.8,9</span>). Mas a fé sem obras é morta (<span class="verse-ref" data-v="tg226">Tiago 2.26</span>).</li>
+    <li><strong>Moral bíblica:</strong> É absoluta — abrange finanças, palavra, sinceridade, ética, não só comportamento sexual.</li>
+    <li><strong>Comunhão com Deus:</strong> O crente que não anda segundo o conselho dos ímpios (<span class="verse-ref" data-v="sl1">Salmo 1</span>) não perde a comunhão com Deus.</li>
+  </ul>
+  <div class="hbox">
+    ✅ Agora que revisamos, vamos testar o que você aprendeu! Avance para o questionário.
+  </div>
+</div>
+
+<!-- SLIDE 19: QUIZ -->
+<div class="slide content-slide from-right" data-slide="19" style="padding-bottom:100px">
+  <div class="sh"><div class="si">❓</div><div><div class="st">Questionário Rápido</div><div class="ss">Verifique o que você aprendeu</div></div></div>
+  <div class="divider"></div>
+
+  <div class="qq" id="q1">
+    <p>1. O que disse Jesus em sua oração sacerdotal?</p>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q1',false)">Peço que os tire do mundo imediatamente.</button>
+      <button class="qo" onclick="ans(this,'q1',true)">"Não peço que os tire do mundo, mas que os livres do mal" (Jo 17.15)</button>
+      <button class="qo" onclick="ans(this,'q1',false)">Que todos os crentes se isolem da sociedade.</button>
+    </div>
+  </div>
+
+  <div class="qq" id="q2">
+    <p>2. Qual o significado daquela parte da oração?</p>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q2',false)">Devemos nos afastar completamente do mundo.</button>
+      <button class="qo" onclick="ans(this,'q2',true)">Não devemos nos afastar fisicamente do mundo, mas exercer sobre ele influência positiva para transformá-lo.</button>
+      <button class="qo" onclick="ans(this,'q2',false)">Devemos aceitar tudo que o mundo oferece sem questionar.</button>
+    </div>
+  </div>
+
+  <div class="qq" id="q3">
+    <p>3. Que tipo de experiência viveu Paulo, no contexto da lição?</p>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q3',true)">A experiência da Conversão. Cumpridor zeloso das tradições religiosas de seus pais, após ter sua vida transformada por Jesus, tornou-se pregador do evangelho.</button>
+      <button class="qo" onclick="ans(this,'q3',false)">Uma experiência de isolamento e solidão no deserto.</button>
+      <button class="qo" onclick="ans(this,'q3',false)">Uma viagem missionária ao continente africano.</button>
+    </div>
+  </div>
+
+  <div class="qq" id="q4">
+    <p>4. Segundo Efésios 2.8,9, por que a salvação é dom de Deus e não das obras?</p>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q4',false)">Porque precisamos fazer muitas obras para merecê-la.</button>
+      <button class="qo" onclick="ans(this,'q4',true)">Porque é doada por Deus e "não vem das obras, para que ninguém se glorie".</button>
+      <button class="qo" onclick="ans(this,'q4',false)">Porque somente os religiosos podem alcançá-la através de rituais.</button>
+    </div>
+  </div>
+
+  <div class="qq" id="q5">
+    <p>5. O que acontece com o crente que não anda segundo o conselho dos ímpios?</p>
+    <div class="qopts">
+      <button class="qo" onclick="ans(this,'q5',false)">Perde todos os amigos e fica sozinho para sempre.</button>
+      <button class="qo" onclick="ans(this,'q5',true)">Não perde a sua comunhão com Deus.</button>
+      <button class="qo" onclick="ans(this,'q5',false)">Fica sem nenhuma diversão na vida.</button>
+    </div>
+  </div>
+
+  <div class="qres" id="qr"></div>
+  <button class="nb" style="margin-top:14px;display:none" id="btnR" onclick="showR()">📊 Ver Resultado</button>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <button class="nb" id="prevBtn" onclick="go(-1)">← Anterior</button>
+  <div class="pbar"><div class="pfill" id="pf"></div></div>
+  <span class="scnt" id="sc">1 / 19</span>
+  <button class="nb" id="nextBtn" onclick="go(1)">Próximo →</button>
+</div>
+
+<!-- VERSE POPUP MODAL -->
+<div class="verse-modal" id="verseModal">
+  <div class="verse-modal-box">
+    <button class="verse-modal-close" onclick="closeVerse()">✕</button>
+    <div class="verse-modal-title" id="vmTitle"></div>
+    <div class="verse-modal-text" id="vmText"></div>
+    <div class="verse-modal-version">📖 Nova Almeida Atualizada (NAA)</div>
+  </div>
+</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+let cur=0,score=0,answered=0;
+
+function go(dir){
+  const next=cur+dir;
+  if(next<0||next>=total)return;
+  const old=slides[cur];
+  const nw=slides[next];
+  // Remove active from old
+  old.classList.remove('active');
+  old.classList.add(dir>0?'from-left':'from-right');
+  // Prepare new slide
+  nw.classList.remove('from-left','from-right');
+  // Force reflow
+  void nw.offsetWidth;
+  nw.classList.add('active');
+  cur=next;
+  update();
+  // Clean old classes after transition
+  setTimeout(()=>{old.classList.remove('from-left','from-right');old.classList.add(dir>0?'from-right':'from-left')},550);
+}
+
+function update(){
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===total-1;
+  document.getElementById('sc').textContent=(cur+1)+' / '+total;
+  document.getElementById('pf').style.width=((cur+1)/total*100)+'%';
+}
+
+function ans(btn,qId,ok){
+  const q=document.getElementById(qId);
+  if(q.dataset.done)return;
+  q.dataset.done='1';
+  answered++;
+  if(ok){btn.classList.add('correct');score++}
+  else{btn.classList.add('wrong');q.querySelectorAll('.qo').forEach(o=>{if(o!==btn){try{if(o.getAttribute('onclick').includes('true'))o.classList.add('correct')}catch(e){}}});}
+  q.querySelectorAll('.qo').forEach(o=>o.style.pointerEvents='none');
+  if(answered>=5)document.getElementById('btnR').style.display='inline-block';
+}
+
+function showR(){
+  const r=document.getElementById('qr');
+  r.classList.add('show');
+  if(score>=4){r.className='qres show good';r.textContent='🎉 Parabéns! Você acertou '+score+'/5! Excelente compreensão!';}
+  else if(score>=3){r.className='qres show ok';r.textContent='👍 Bom trabalho! Você acertou '+score+'/5. Continue estudando!';}
+  else{r.className='qres show bad';r.textContent='📚 Você acertou '+score+'/5. Releia a lição e tente novamente!';}
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1)});
+
+// Touch support
+let touchX=0;
+document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX});
+document.addEventListener('touchend',e=>{const diff=e.changedTouches[0].screenX-touchX;if(Math.abs(diff)>50){diff<0?go(1):go(-1)}});
+
+// Init
+slides.forEach((s,i)=>{if(i>0)s.classList.add('from-right')});
+update();
+// === VERSE POPUP SYSTEM ===
+const verses={
+  '2co517':'"Portanto, se alguém está em Cristo, é nova criatura. As coisas antigas já passaram; eis que surgiram coisas novas." — 2 Coríntios 5.17',
+  '1tm412':'"Ninguém despreze a sua mocidade; pelo contrário, torne-se padrão dos fiéis, na palavra, no procedimento, no amor, na fé, na pureza." — 1 Timóteo 4.12',
+  'jo1715':'"Não peço que os tire do mundo, e sim que os guarde do mal." — João 17.15',
+  '2pe39':'"O Senhor não demora em cumprir a sua promessa, como julgam alguns. Pelo contrário, ele é paciente com vocês, não querendo que nenhum pereça, mas que todos cheguem ao arrependimento." — 2 Pedro 3.9',
+  'gl114':'"E, na prática do judaísmo, eu superava muitos dos meus compatriotas da mesma idade, sendo extremamente zeloso das tradições dos meus antepassados." — Gálatas 1.14',
+  'ef289':'"Pois pela graça vocês são salvos, mediante a fé; e isto não vem de vocês, é dom de Deus; não de obras, para que ninguém se glorie." — Efésios 2.8,9',
+  'tg226':'"Assim como o corpo sem espírito é morto, assim também a fé sem obras é morta." — Tiago 2.26',
+  'sl305':'"Pois a sua ira dura só um instante, mas o seu favor dura a vida inteira. O choro pode durar uma noite, mas a alegria vem pela manhã." — Salmos 30.5',
+  '2co510':'"Porque importa que todos nós compareçamos perante o tribunal de Cristo, para que cada um receba segundo o bem ou o mal que tiver feito por meio do corpo." — 2 Coríntios 5.10',
+  'mt520':'"Pois eu digo a vocês que, se a justiça de vocês não exceder em muito a dos escribas e fariseus, vocês de modo nenhum entrarão no reino dos céus." — Mateus 5.20',
+  '1co111':'"Tornem-se meus imitadores, como também eu sou imitador de Cristo." — 1 Coríntios 11.1',
+  '1pe31012':'"Pois quem quer amar a vida e ver dias felizes, refreie a língua do mal e os lábios de falarem enganosamente; aparte-se do mal, pratique o bem, busque a paz e empenhe-se por alcançá-la. Porque os olhos do Senhor estão sobre os justos, e os seus ouvidos estão atentos às suas orações." — 1 Pedro 3.10-12',
+  'tg546':'"Eis que o salário dos trabalhadores que ceifaram os vossos campos e que por vós foi retido com fraude está clamando; e os clamores dos ceifeiros penetraram até aos ouvidos do Senhor dos Exércitos." — Tiago 5.4-6',
+  '1tm612':'"Todos os servos que estão debaixo de jugo estimem a seus senhores como dignos de toda a honra, para que o nome de Deus e a doutrina não sejam blasfemados." — 1 Timóteo 6.1,2',
+  'rm1213':'"Compartilhem o que vocês têm com os santos em suas necessidades. Pratiquem a hospitalidade." — Romanos 12.13',
+  'hb1316':'"Não se esqueçam de fazer o bem e de compartilhar o que vocês têm, pois Deus se agrada de tais sacrifícios." — Hebreus 13.16',
+  'sl1':'"Bem-aventurado o homem que não anda segundo o conselho dos ímpios, nem se detém no caminho dos pecadores, nem se assenta na roda dos escarnecedores. Antes, o seu prazer está na lei do Senhor, e na sua lei medita de dia e de noite." — Salmo 1.1-2',
+  'ef522':'"As mulheres sejam submissas ao seu próprio marido, como ao Senhor." — Efésios 5.22',
+  'cl318':'"Esposas, sejam submissas ao marido, como convém no Senhor. Maridos, amem a esposa e não a tratem com amargura." — Colossenses 3.18-19',
+  'rm131':'"Todos devem sujeitar-se às autoridades superiores; porque não há autoridade que não venha de Deus; e as autoridades que existem foram por ele estabelecidas." — Romanos 13.1',
+  '1pe213':'"Por causa do Senhor, sujeitem-se a toda instituição humana: quer seja ao rei, como soberano." — 1 Pedro 2.13'
+};
+const modal=document.getElementById('verseModal');
+const mTitle=document.getElementById('vmTitle');
+const mText=document.getElementById('vmText');
+document.querySelectorAll('.verse-ref').forEach(el=>{
+  el.addEventListener('click',e=>{
+    e.stopPropagation();
+    const v=el.dataset.v;
+    if(verses[v]){
+      const parts=verses[v].split('— ');
+      mTitle.textContent=parts[1]||el.textContent;
+      mText.textContent=parts[0];
+      modal.classList.add('open');
+    }
+  });
+});
+function closeVerse(){modal.classList.remove('open')}
+modal.addEventListener('click',e=>{if(e.target===modal)closeVerse()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVerse()});
+
+// Home Page Logic
+function openLesson(n){
+  if(n!==1)return;
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('presentation').classList.add('active');
+  document.getElementById('btnHome').style.display='flex';
+  cur=0;
+  update();
+  slides.forEach((s,i)=>{
+    s.classList.remove('active','from-left','from-right');
+    if(i===0) s.classList.add('active');
+    else s.classList.add('from-right');
+  });
+}
+function exitLesson(){
+  document.getElementById('home').classList.remove('hidden');
+  document.getElementById('presentation').classList.remove('active');
+  document.getElementById('btnHome').style.display='none';
+}
+</script>
+</div> <!-- End #presentation -->
+</body>
+</html>
